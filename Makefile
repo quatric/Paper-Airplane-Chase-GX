@@ -5,8 +5,8 @@ COMMON = source/vm.c source/game.c source/render.c source/compose.c source/ui.c 
 AUDIO = source/audio.cpp $(wildcard source/sseq/*.cpp)
 HEADERS = $(wildcard source/*.h source/sseq/*.h)
 WARN = -Wall -Wextra -Wno-misleading-indentation -Wno-sign-compare -Wno-implicit-fallthrough
-WFLAGS = -DGEKKO -DHW_RVL -mrvl -mcpu=750 -meabi -mhard-float -O2 $(WARN) -I$(DEVKITPRO)/libogc/include
-WLIBS = -L$(DEVKITPRO)/libogc/lib/wii -lasnd -lfat -lwiiuse -lbte -logc -lm
+WFLAGS = -DGEKKO -DHW_RVL -mrvl -mcpu=750 -meabi -mhard-float -O2 $(WARN) -I$(DEVKITPRO)/libogc2/wii/include
+WLIBS = -L$(DEVKITPRO)/libogc2/wii/lib -lasnd -lfat -lwiiuse -lbte -logc -lm
 WOBJ = $(patsubst %.c,$(BUILD)/wii/%.o,$(COMMON) source/platform_wii.c) $(patsubst %.cpp,$(BUILD)/wii/%.o,$(AUDIO))
 HOBJ = $(patsubst %.c,$(BUILD)/host/%.o,$(COMMON) source/platform_host.c) $(patsubst %.cpp,$(BUILD)/host/%.o,$(AUDIO))
 .PHONY: all wii host full FORCE
